@@ -7,7 +7,7 @@ Molim vas izmijenite ovaj dokument kako biste u njemu naveli naziv i kratak opis
 
 A sada, vrijeme je za prvi korak rada na vašem projektu. 🙂 Za upis/opis vašeg programskog proizvoda molimo vas koristite **predložak** koji je naveden u nastavku. Započnite tako da kliknete na *olovku* u desnom gornjem kutu ovoga dokumenta te izbrišite sve što je iznad _Naziva projekta_, kao i sve upute koje su navedene u zagradama u predlošku ispod.
 
-# Naziv projekta
+# Softver za organizaciju i praćenje volontiranja
 (U redak iznad navedite naziv projekta koji ste dobili za analizu!)
 
 ## Podaci o studentu
@@ -19,10 +19,12 @@ Jakov Anočić | janocic23@student.foi.hr| 0016169253 | janocic
 
 
 ## Opis domene
-(Vlastitim riječima opišite domenu ili problem koji pokriva projekt vaše zadaće!)
+U mnogim nevladinim organizacijama, udrugama i humanitarnim inicijativama, volonteri igraju ključnu ulogu u provedbi aktivnosti i projekata. Upravljanje velikim brojem volontera često uključuje kompleksnu evidenciju sati volontiranja, praćenje zadataka, organizaciju događanja te povratne informacije. Bez odgovarajuće softverske podrške, ove aktivnosti mogu postati neefikasne, podložne pogreškama i otežane za koordinaciju. Digitalizacija procesa upravljanja volonterizmom omogućava organizacijama lakši pristup podacima, bržu komunikaciju i donošenje informiranih odluka temeljenih na analitici i izvještajima.
 
 ## Specifikacija projekta
-(Vlastitim riječima opišite zahtjeve za izradu ovog programskog proizvoda!)
+Projekt obuhvaća razvoj desktop aplikacije koja će služiti kao alat za upravljanje volonterskim aktivnostima unutar organizacija različitih veličina. Primarni cilj sustava je olakšati praćenje i evidenciju angažmana volontera, osigurati bolju organizaciju zadataka te unaprijediti komunikaciju između organizatora i volontera. Od aplikacije se očekuje da podrži jednostavan unos i pristup relevantnim informacijama, kao i analizu podataka koji se odnose na volonterski doprinos.
+
+Kroz ovaj projekt potrebno je definirati i implementirati funkcionalnosti koje odgovaraju stvarnim potrebama korisnika, uz poštivanje smjernica za kvalitetu softverskih zahtjeva. Poseban naglasak stavlja se na jasnoću i pouzdanost podataka, korisničko iskustvo, kao i mogućnost prilagodbe sustava različitim kontekstima primjene.-
 
 ## Zadatak
 (U root repozitorija učitajte zadatak koji ste dobili i potom ovdje stavite link na njegovo otvaranje!)
