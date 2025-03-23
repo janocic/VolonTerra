@@ -27,9 +27,8 @@ Projekt obuhvaća razvoj desktop aplikacije koja će služiti kao alat za upravl
 Kroz ovaj projekt potrebno je definirati i implementirati funkcionalnosti koje odgovaraju stvarnim potrebama korisnika, uz poštivanje smjernica za kvalitetu softverskih zahtjeva. Poseban naglasak stavlja se na jasnoću i pouzdanost podataka, korisničko iskustvo, kao i mogućnost prilagodbe sustava različitim kontekstima primjene.-
 
 ## Zadatak
-
+[Zadatak - Softver za organizaciju i  praćenje volontiranja](Documentation/zadatak.docx.docx)
 
 ## Resursi
-[Zadatak - Softver za organizaciju i  praćenje volontiranja](Documentation/zadatak.docx.docx)
 
 Svi resursi nalaze se u mapi _Documentation_.
