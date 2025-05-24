@@ -8,9 +8,9 @@ namespace VolonTerra.Repositories
 {
     public class DogadajRepozitorij
     {
-        public static List<Dogadaj> DohvatiSve()
+        public static List<Event> DohvatiSve()
         {
-            var lista = new List<Dogadaj>();
+            var lista = new List<Event>();
             string sql = "SELECT * FROM Events";
             DB.OpenConnection();
             var reader = DB.GetDataReader(sql);
@@ -26,9 +26,9 @@ namespace VolonTerra.Repositories
             return lista;
         }
 
-        public static Dogadaj DohvatiPoId(int id)
+        public static Event DohvatiPoId(int id)
         {
-            Dogadaj d = null;
+            Event d = null;
             string sql = $"SELECT * FROM Events WHERE Id = {id}";
             DB.OpenConnection();
             var reader = DB.GetDataReader(sql);
@@ -44,7 +44,7 @@ namespace VolonTerra.Repositories
             return d;
         }
 
-        public static void Dodaj(Dogadaj d)
+        public static void Dodaj(Event d)
         {
             string sql = $"INSERT INTO Events (Name, Description, Location, StartDateTime, EndDateTime, VolunteersCount, IsArchived) " +
                          $"VALUES ('{d.Naziv}', '{d.Opis}', '{d.Lokacija}', '{d.VrijemePocetka}', '{d.VrijemeZavrsetka}', {d.BrojVolontera}, {(d.Arhiviran ? 1 : 0)})";
@@ -53,7 +53,7 @@ namespace VolonTerra.Repositories
             DB.CloseConnection();
         }
 
-        public static void Azuriraj(Dogadaj d)
+        public static void Azuriraj(Event d)
         {
             string sql = $"UPDATE Events SET Name = '{d.Naziv}', Description = '{d.Opis}', Location = '{d.Lokacija}', " +
                          $"StartDateTime = '{d.VrijemePocetka}', EndDateTime = '{d.VrijemeZavrsetka}', VolunteersCount = {d.BrojVolontera}, " +
@@ -71,9 +71,9 @@ namespace VolonTerra.Repositories
             DB.CloseConnection();
         }
 
-        public static List<Dogadaj> DohvatiPoDatumu(DateTime od, DateTime doDatuma)
+        public static List<Event> DohvatiPoDatumu(DateTime od, DateTime doDatuma)
         {
-            var lista = new List<Dogadaj>();
+            var lista = new List<Event>();
             string sql = $"SELECT * FROM Events WHERE StartDateTime >= '{od}' AND EndDateTime <= '{doDatuma}'";
             DB.OpenConnection();
             var reader = DB.GetDataReader(sql);
@@ -89,9 +89,9 @@ namespace VolonTerra.Repositories
             return lista;
         }
 
-        private static Dogadaj StvoriObjekt(SqlDataReader reader)
+        private static Event StvoriObjekt(SqlDataReader reader)
         {
-            return new Dogadaj
+            return new Event
             {
                 Id = int.Parse(reader["Id"].ToString()),
                 Naziv = reader["Name"].ToString(),

@@ -14,8 +14,8 @@ namespace VolonTerra.Models
         public string Naziv { get; set; }
         public string Opis { get; set; }
         public string Lokacija { get; set; }
-        public DateTime VrijemePočetka { get; set; }
-        public DateTime VrijemeZavršetka { get; set; }
+        public DateTime VrijemePocetka { get; set; }
+        public DateTime VrijemeZavrsetka { get; set; }
         public int BrojVolontera { get; set; }
         public bool Arhiviran { get; set; }
 
