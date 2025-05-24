@@ -54,6 +54,7 @@
     </Compile>
     <Compile Include="Models\Event.cs" />
     <Compile Include="Models\Organizer.cs" />
+    <Compile Include="Models\Report.cs" />
     <Compile Include="Models\Volunteer.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
