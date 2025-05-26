@@ -46,8 +46,8 @@ namespace VolonTerra.Repositories
 
         public static void Dodaj(Event d)
         {
-            string sql = $"INSERT INTO Events (Name, Description, Location, StartDateTime, EndDateTime, VolunteersCount, IsArchived) " +
-                         $"VALUES ('{d.Naziv}', '{d.Opis}', '{d.Lokacija}', '{d.VrijemePocetka}', '{d.VrijemeZavrsetka}', {d.BrojVolontera}, {(d.Arhiviran ? 1 : 0)})";
+            string sql = $"INSERT INTO Events (Naziv, Opis, Lokacija, VrijemePocetka, VrijemeZavrsetka, BrojVolontera) " +
+                         $"VALUES ('{d.Naziv}', '{d.Opis}', '{d.Lokacija}', '{d.VrijemePocetka}', '{d.VrijemeZavrsetka}', {d.BrojVolontera})";
             DB.OpenConnection();
             DB.ExecuteCommand(sql);
             DB.CloseConnection();
@@ -55,9 +55,9 @@ namespace VolonTerra.Repositories
 
         public static void Azuriraj(Event d)
         {
-            string sql = $"UPDATE Events SET Name = '{d.Naziv}', Description = '{d.Opis}', Location = '{d.Lokacija}', " +
-                         $"StartDateTime = '{d.VrijemePocetka}', EndDateTime = '{d.VrijemeZavrsetka}', VolunteersCount = {d.BrojVolontera}, " +
-                         $"IsArchived = {(d.Arhiviran ? 1 : 0)} WHERE Id = {d.Id}";
+            string sql = $"UPDATE Events SET Naziv = '{d.Naziv}', Opis = '{d.Opis}', Lokacija = '{d.Lokacija}', " +
+                         $"VrijemePocetka = '{d.VrijemePocetka}', VrijemeZavrsetka = '{d.VrijemeZavrsetka}', BrojVolontera = {d.BrojVolontera} " +
+                         $"WHERE Id = {d.Id}";
             DB.OpenConnection();
             DB.ExecuteCommand(sql);
             DB.CloseConnection();
@@ -74,7 +74,7 @@ namespace VolonTerra.Repositories
         public static List<Event> DohvatiPoDatumu(DateTime od, DateTime doDatuma)
         {
             var lista = new List<Event>();
-            string sql = $"SELECT * FROM Events WHERE StartDateTime >= '{od}' AND EndDateTime <= '{doDatuma}'";
+            string sql = $"SELECT * FROM Events WHERE VrijemePocetka >= '{od}' AND VrijemeZavrsetka <= '{doDatuma}'";
             DB.OpenConnection();
             var reader = DB.GetDataReader(sql);
 
@@ -94,13 +94,12 @@ namespace VolonTerra.Repositories
             return new Event
             {
                 Id = int.Parse(reader["Id"].ToString()),
-                Naziv = reader["Name"].ToString(),
-                Opis = reader["Description"].ToString(),
-                Lokacija = reader["Location"].ToString(),
-                VrijemePocetka = DateTime.Parse(reader["StartDateTime"].ToString()),
-                VrijemeZavrsetka = DateTime.Parse(reader["EndDateTime"].ToString()),
-                BrojVolontera = int.Parse(reader["VolunteersCount"].ToString()),
-                Arhiviran = bool.Parse(reader["IsArchived"].ToString())
+                Naziv = reader["Naziv"].ToString(),
+                Opis = reader["Opis"].ToString(),
+                Lokacija = reader["Lokacija"].ToString(),
+                VrijemePocetka = DateTime.Parse(reader["VrijemePocetka"].ToString()),
+                VrijemeZavrsetka = DateTime.Parse(reader["VrijemeZavrsetka"].ToString()),
+                BrojVolontera = int.Parse(reader["BrojVolontera"].ToString())
             };
         }
     }
