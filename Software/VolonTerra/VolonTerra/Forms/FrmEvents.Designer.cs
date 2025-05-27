@@ -1,0 +1,218 @@
+﻿namespace VolonTerra.Forms
+{
+    partial class FrmEvents
+    {
+        /// <summary>
+        /// Required designer variable.
+        /// </summary>
+        private System.ComponentModel.IContainer components = null;
+
+        /// <summary>
+        /// Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        #region Windows Form Designer generated code
+
+        /// <summary>
+        /// Required method for Designer support - do not modify
+        /// the contents of this method with the code editor.
+        /// </summary>
+        private void InitializeComponent()
+        {
+            this.dgvDogadaji = new System.Windows.Forms.DataGridView();
+            this.txtNaziv = new System.Windows.Forms.TextBox();
+            this.txtOpis = new System.Windows.Forms.TextBox();
+            this.txtLokacija = new System.Windows.Forms.TextBox();
+            this.dtpPocetak = new System.Windows.Forms.DateTimePicker();
+            this.dtpZavrsetak = new System.Windows.Forms.DateTimePicker();
+            this.btnReset = new System.Windows.Forms.Button();
+            this.btnSpremi = new System.Windows.Forms.Button();
+            this.btnObrisi = new System.Windows.Forms.Button();
+            this.label1 = new System.Windows.Forms.Label();
+            this.label2 = new System.Windows.Forms.Label();
+            this.label3 = new System.Windows.Forms.Label();
+            this.label4 = new System.Windows.Forms.Label();
+            this.label5 = new System.Windows.Forms.Label();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvDogadaji)).BeginInit();
+            this.SuspendLayout();
+            // 
+            // dgvDogadaji
+            // 
+            this.dgvDogadaji.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvDogadaji.Location = new System.Drawing.Point(369, 12);
+            this.dgvDogadaji.Name = "dgvDogadaji";
+            this.dgvDogadaji.RowHeadersWidth = 51;
+            this.dgvDogadaji.RowTemplate.Height = 24;
+            this.dgvDogadaji.Size = new System.Drawing.Size(405, 245);
+            this.dgvDogadaji.TabIndex = 0;
+            // 
+            // txtNaziv
+            // 
+            this.txtNaziv.Location = new System.Drawing.Point(103, 12);
+            this.txtNaziv.Name = "txtNaziv";
+            this.txtNaziv.Size = new System.Drawing.Size(200, 22);
+            this.txtNaziv.TabIndex = 1;
+            this.txtNaziv.TextChanged += new System.EventHandler(this.textBox1_TextChanged);
+            // 
+            // txtOpis
+            // 
+            this.txtOpis.Location = new System.Drawing.Point(106, 100);
+            this.txtOpis.Multiline = true;
+            this.txtOpis.Name = "txtOpis";
+            this.txtOpis.Size = new System.Drawing.Size(197, 71);
+            this.txtOpis.TabIndex = 2;
+            this.txtOpis.TextChanged += new System.EventHandler(this.textBox2_TextChanged);
+            // 
+            // txtLokacija
+            // 
+            this.txtLokacija.Location = new System.Drawing.Point(103, 53);
+            this.txtLokacija.Name = "txtLokacija";
+            this.txtLokacija.Size = new System.Drawing.Size(200, 22);
+            this.txtLokacija.TabIndex = 3;
+            // 
+            // dtpPocetak
+            // 
+            this.dtpPocetak.Location = new System.Drawing.Point(103, 194);
+            this.dtpPocetak.Name = "dtpPocetak";
+            this.dtpPocetak.Size = new System.Drawing.Size(200, 22);
+            this.dtpPocetak.TabIndex = 4;
+            // 
+            // dtpZavrsetak
+            // 
+            this.dtpZavrsetak.Location = new System.Drawing.Point(103, 235);
+            this.dtpZavrsetak.Name = "dtpZavrsetak";
+            this.dtpZavrsetak.Size = new System.Drawing.Size(200, 22);
+            this.dtpZavrsetak.TabIndex = 5;
+            // 
+            // btnReset
+            // 
+            this.btnReset.Location = new System.Drawing.Point(228, 312);
+            this.btnReset.Name = "btnReset";
+            this.btnReset.Size = new System.Drawing.Size(75, 23);
+            this.btnReset.TabIndex = 6;
+            this.btnReset.Text = "Resetiraj";
+            this.btnReset.UseVisualStyleBackColor = true;
+            // 
+            // btnSpremi
+            // 
+            this.btnSpremi.Location = new System.Drawing.Point(103, 312);
+            this.btnSpremi.Name = "btnSpremi";
+            this.btnSpremi.Size = new System.Drawing.Size(75, 23);
+            this.btnSpremi.TabIndex = 7;
+            this.btnSpremi.Text = "Spremi";
+            this.btnSpremi.UseVisualStyleBackColor = true;
+            // 
+            // btnObrisi
+            // 
+            this.btnObrisi.Location = new System.Drawing.Point(699, 312);
+            this.btnObrisi.Name = "btnObrisi";
+            this.btnObrisi.Size = new System.Drawing.Size(75, 23);
+            this.btnObrisi.TabIndex = 8;
+            this.btnObrisi.Text = "Obriši";
+            this.btnObrisi.UseVisualStyleBackColor = true;
+            this.btnObrisi.Click += new System.EventHandler(this.btnObrisi_Click);
+            // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Location = new System.Drawing.Point(18, 18);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(47, 16);
+            this.label1.TabIndex = 9;
+            this.label1.Text = "Naziv: ";
+            this.label1.Click += new System.EventHandler(this.label1_Click);
+            // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Location = new System.Drawing.Point(18, 56);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(61, 16);
+            this.label2.TabIndex = 10;
+            this.label2.Text = "Lokacija:";
+            // 
+            // label3
+            // 
+            this.label3.AutoSize = true;
+            this.label3.Location = new System.Drawing.Point(18, 100);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(38, 16);
+            this.label3.TabIndex = 11;
+            this.label3.Text = "Opis:";
+            this.label3.Click += new System.EventHandler(this.label3_Click);
+            // 
+            // label4
+            // 
+            this.label4.AutoSize = true;
+            this.label4.Location = new System.Drawing.Point(18, 194);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(63, 16);
+            this.label4.TabIndex = 12;
+            this.label4.Text = "Početak: ";
+            this.label4.Click += new System.EventHandler(this.label4_Click);
+            // 
+            // label5
+            // 
+            this.label5.AutoSize = true;
+            this.label5.Location = new System.Drawing.Point(18, 240);
+            this.label5.Name = "label5";
+            this.label5.Size = new System.Drawing.Size(70, 16);
+            this.label5.TabIndex = 13;
+            this.label5.Text = "Završetak:";
+            // 
+            // FrmEvents
+            // 
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.ClientSize = new System.Drawing.Size(800, 375);
+            this.Controls.Add(this.label5);
+            this.Controls.Add(this.label4);
+            this.Controls.Add(this.label3);
+            this.Controls.Add(this.label2);
+            this.Controls.Add(this.label1);
+            this.Controls.Add(this.btnObrisi);
+            this.Controls.Add(this.btnSpremi);
+            this.Controls.Add(this.btnReset);
+            this.Controls.Add(this.dtpZavrsetak);
+            this.Controls.Add(this.dtpPocetak);
+            this.Controls.Add(this.txtLokacija);
+            this.Controls.Add(this.txtOpis);
+            this.Controls.Add(this.txtNaziv);
+            this.Controls.Add(this.dgvDogadaji);
+            this.Name = "FrmEvents";
+            this.Text = "FrmEvents";
+            this.Load += new System.EventHandler(this.FrmEvents_Load);
+            ((System.ComponentModel.ISupportInitialize)(this.dgvDogadaji)).EndInit();
+            this.ResumeLayout(false);
+            this.PerformLayout();
+
+        }
+
+        #endregion
+
+        private System.Windows.Forms.DataGridView dgvDogadaji;
+        private System.Windows.Forms.TextBox txtNaziv;
+        private System.Windows.Forms.TextBox txtOpis;
+        private System.Windows.Forms.TextBox txtLokacija;
+        private System.Windows.Forms.DateTimePicker dtpPocetak;
+        private System.Windows.Forms.DateTimePicker dtpZavrsetak;
+        private System.Windows.Forms.Button btnReset;
+        private System.Windows.Forms.Button btnSpremi;
+        private System.Windows.Forms.Button btnObrisi;
+        private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.Label label3;
+        private System.Windows.Forms.Label label4;
+        private System.Windows.Forms.Label label5;
+        private System.Windows.Forms.Label lblOdabraniId;
+    }
+}
