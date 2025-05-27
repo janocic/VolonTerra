@@ -47,7 +47,7 @@ namespace VolonTerra.Repositories
         public static void Dodaj(Event d)
         {
             string sql = $"INSERT INTO Events (Naziv, Opis, Lokacija, VrijemePocetka, VrijemeZavrsetka, BrojVolontera) " +
-                         $"VALUES ('{d.Naziv}', '{d.Opis}', '{d.Lokacija}', '{d.VrijemePocetka}', '{d.VrijemeZavrsetka}', {d.BrojVolontera})";
+                         $"VALUES ('{d.Naziv}', '{d.Opis}', '{d.Lokacija}', '{d.VrijemePocetka:yyyy-MM-dd HH:mm:ss}', '{d.VrijemeZavrsetka:yyyy-MM-dd HH:mm:ss}', {d.BrojVolontera})";
             DB.OpenConnection();
             DB.ExecuteCommand(sql);
             DB.CloseConnection();
@@ -55,13 +55,20 @@ namespace VolonTerra.Repositories
 
         public static void Azuriraj(Event d)
         {
-            string sql = $"UPDATE Events SET Naziv = '{d.Naziv}', Opis = '{d.Opis}', Lokacija = '{d.Lokacija}', " +
-                         $"VrijemePocetka = '{d.VrijemePocetka}', VrijemeZavrsetka = '{d.VrijemeZavrsetka}', BrojVolontera = {d.BrojVolontera} " +
+            string sql = $"UPDATE Events SET " +
+                         $"Naziv = '{d.Naziv}', " +
+                         $"Opis = '{d.Opis}', " +
+                         $"Lokacija = '{d.Lokacija}', " +
+                         $"VrijemePocetka = '{d.VrijemePocetka:yyyy-MM-dd HH:mm:ss}', " +
+                         $"VrijemeZavrsetka = '{d.VrijemeZavrsetka:yyyy-MM-dd HH:mm:ss}', " +
+                         $"BrojVolontera = {d.BrojVolontera} " +
                          $"WHERE Id = {d.Id}";
+
             DB.OpenConnection();
             DB.ExecuteCommand(sql);
             DB.CloseConnection();
         }
+
 
         public static void Obrisi(int id)
         {

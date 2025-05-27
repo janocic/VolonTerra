@@ -42,6 +42,8 @@
             this.label3 = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
+            this.txtBrojVolontera = new System.Windows.Forms.TextBox();
+            this.label6 = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.dgvDogadaji)).BeginInit();
             this.SuspendLayout();
             // 
@@ -61,7 +63,6 @@
             this.txtNaziv.Name = "txtNaziv";
             this.txtNaziv.Size = new System.Drawing.Size(200, 22);
             this.txtNaziv.TabIndex = 1;
-            this.txtNaziv.TextChanged += new System.EventHandler(this.textBox1_TextChanged);
             // 
             // txtOpis
             // 
@@ -70,7 +71,6 @@
             this.txtOpis.Name = "txtOpis";
             this.txtOpis.Size = new System.Drawing.Size(197, 71);
             this.txtOpis.TabIndex = 2;
-            this.txtOpis.TextChanged += new System.EventHandler(this.textBox2_TextChanged);
             // 
             // txtLokacija
             // 
@@ -81,6 +81,9 @@
             // 
             // dtpPocetak
             // 
+            this.dtpPocetak.AllowDrop = true;
+            this.dtpPocetak.CustomFormat = "dd.MM.yyyy HH:mm";
+            this.dtpPocetak.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.dtpPocetak.Location = new System.Drawing.Point(103, 194);
             this.dtpPocetak.Name = "dtpPocetak";
             this.dtpPocetak.Size = new System.Drawing.Size(200, 22);
@@ -88,6 +91,8 @@
             // 
             // dtpZavrsetak
             // 
+            this.dtpZavrsetak.CustomFormat = "dd.MM.yyyy HH:mm";
+            this.dtpZavrsetak.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.dtpZavrsetak.Location = new System.Drawing.Point(103, 235);
             this.dtpZavrsetak.Name = "dtpZavrsetak";
             this.dtpZavrsetak.Size = new System.Drawing.Size(200, 22);
@@ -95,7 +100,7 @@
             // 
             // btnReset
             // 
-            this.btnReset.Location = new System.Drawing.Point(228, 312);
+            this.btnReset.Location = new System.Drawing.Point(228, 325);
             this.btnReset.Name = "btnReset";
             this.btnReset.Size = new System.Drawing.Size(75, 23);
             this.btnReset.TabIndex = 6;
@@ -104,7 +109,7 @@
             // 
             // btnSpremi
             // 
-            this.btnSpremi.Location = new System.Drawing.Point(103, 312);
+            this.btnSpremi.Location = new System.Drawing.Point(103, 325);
             this.btnSpremi.Name = "btnSpremi";
             this.btnSpremi.Size = new System.Drawing.Size(75, 23);
             this.btnSpremi.TabIndex = 7;
@@ -113,7 +118,7 @@
             // 
             // btnObrisi
             // 
-            this.btnObrisi.Location = new System.Drawing.Point(699, 312);
+            this.btnObrisi.Location = new System.Drawing.Point(699, 325);
             this.btnObrisi.Name = "btnObrisi";
             this.btnObrisi.Size = new System.Drawing.Size(75, 23);
             this.btnObrisi.TabIndex = 8;
@@ -129,7 +134,6 @@
             this.label1.Size = new System.Drawing.Size(47, 16);
             this.label1.TabIndex = 9;
             this.label1.Text = "Naziv: ";
-            this.label1.Click += new System.EventHandler(this.label1_Click);
             // 
             // label2
             // 
@@ -148,7 +152,6 @@
             this.label3.Size = new System.Drawing.Size(38, 16);
             this.label3.TabIndex = 11;
             this.label3.Text = "Opis:";
-            this.label3.Click += new System.EventHandler(this.label3_Click);
             // 
             // label4
             // 
@@ -158,7 +161,6 @@
             this.label4.Size = new System.Drawing.Size(63, 16);
             this.label4.TabIndex = 12;
             this.label4.Text = "Početak: ";
-            this.label4.Click += new System.EventHandler(this.label4_Click);
             // 
             // label5
             // 
@@ -169,11 +171,30 @@
             this.label5.TabIndex = 13;
             this.label5.Text = "Završetak:";
             // 
+            // txtBrojVolontera
+            // 
+            this.txtBrojVolontera.Location = new System.Drawing.Point(203, 273);
+            this.txtBrojVolontera.Name = "txtBrojVolontera";
+            this.txtBrojVolontera.Size = new System.Drawing.Size(100, 22);
+            this.txtBrojVolontera.TabIndex = 14;
+            // 
+            // label6
+            // 
+            this.label6.AutoSize = true;
+            this.label6.Location = new System.Drawing.Point(18, 279);
+            this.label6.Name = "label6";
+            this.label6.Size = new System.Drawing.Size(96, 16);
+            this.label6.TabIndex = 15;
+            this.label6.Text = "Broj volontera: ";
+            this.label6.Click += new System.EventHandler(this.label6_Click);
+            // 
             // FrmEvents
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 375);
+            this.Controls.Add(this.label6);
+            this.Controls.Add(this.txtBrojVolontera);
             this.Controls.Add(this.label5);
             this.Controls.Add(this.label4);
             this.Controls.Add(this.label3);
@@ -193,6 +214,10 @@
             this.Load += new System.EventHandler(this.FrmEvents_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dgvDogadaji)).EndInit();
             this.ResumeLayout(false);
+            this.btnSpremi.Click += new System.EventHandler(this.btnSpremi_Click);
+            this.btnReset.Click += new System.EventHandler(this.btnReset_Click);
+            this.dgvDogadaji.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvDogadaji_CellClick);
+
             this.PerformLayout();
 
         }
@@ -213,6 +238,7 @@
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Label label5;
-        private System.Windows.Forms.Label lblOdabraniId;
+        private System.Windows.Forms.TextBox txtBrojVolontera;
+        private System.Windows.Forms.Label label6;
     }
 }
