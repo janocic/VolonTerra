@@ -45,8 +45,8 @@ namespace VolonTerra.Repositories
             return new Organizer
             {
                 Id = id,
-                Username = korisnickoIme,
-                Password = lozinka
+                KorisnickoIme = korisnickoIme,
+                Lozinka = lozinka
             };
         }
     }

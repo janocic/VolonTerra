@@ -9,12 +9,12 @@ namespace VolonTerra.Models
     public class Organizer
     {
         public int Id { get; set; }
-        public string Username { get; set; }
-        public string Password { get; set; }
+        public string KorisnickoIme { get; set; }
+        public string Lozinka { get; set; }
 
-        public bool CheckPassword(string password)
+        public bool ProvjeriLozinku(string lozinka)
         {
-            return Password == password;
+            return Lozinka == lozinka;
         }
     }
 }

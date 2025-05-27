@@ -49,8 +49,8 @@ namespace VolonTerra.Repositories
             return new Volunteer
             {
                 Id = int.Parse(reader["Id"].ToString()),
-                FirstName = reader["FirstName"].ToString(),
-                LastName = reader["LastName"].ToString(),
+                Ime = reader["FirstName"].ToString(),
+                Prezime = reader["LastName"].ToString(),
                 Email = reader["Email"].ToString()
             };
         }
