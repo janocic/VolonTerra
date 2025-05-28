@@ -32,8 +32,6 @@ namespace VolonTerra.Forms
             dgvDogadaji.Columns["VrijemePocetka"].Visible = false;
             dgvDogadaji.Columns["VrijemeZavrsetka"].Visible = false;
 
-            if (dgvDogadaji.Columns.Contains("Arhiviraj"))
-                dgvDogadaji.Columns["Arhiviraj"].Visible = false;
 
             // Postavi manji font za bolji prikaz
             dgvDogadaji.DefaultCellStyle.Font = new Font("Microsoft Sans Serif", 8);

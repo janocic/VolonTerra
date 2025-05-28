@@ -11,22 +11,21 @@ namespace VolonTerra.Models
         public DateTime VrijemePocetka { get; set; }
         public DateTime VrijemeZavrsetka { get; set; }
         public string Opis { get; set; }
-
-        public List<VolunteerReport> Volonteri { get; set; } = new List<VolunteerReport>();
-
-
+        public List<VolunteerReport> Volonteri { get; set; }
         public int PrijavljenoSati { get; set; }
         public int OdradjenoSati { get; set; }
         public int BrojVolontera { get; set; }
+        public int PreostaloSati { get; set; }
+        public double PostotakObavljenosti { get; set; }
 
-        public int PreostaloSati => PrijavljenoSati - OdradjenoSati;
-
-        public double PostotakObavljenosti =>
-            PrijavljenoSati == 0 ? 0 : (double)OdradjenoSati / PrijavljenoSati * 100;
+        public Izvjestaj()
+        {
+            Volonteri = new List<VolunteerReport>();
+        }
 
         public override string ToString()
         {
-            return NazivDogadaja;
+            return NazivDogadaja ?? base.ToString();
         }
     }
 }
