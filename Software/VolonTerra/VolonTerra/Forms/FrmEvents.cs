@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Drawing;
 using System.Windows.Forms;
 using VolonTerra.Models;
 using VolonTerra.Repositories;
@@ -15,6 +16,8 @@ namespace VolonTerra.Forms
 
         private void FrmEvents_Load(object sender, EventArgs e)
         {
+            dgvDogadaji.RowHeadersVisible = false;
+
             OsvjeziTablicu();
         }
 
@@ -22,8 +25,21 @@ namespace VolonTerra.Forms
         {
             dgvDogadaji.DataSource = null;
             dgvDogadaji.DataSource = DogadajRepozitorij.DohvatiSve();
+
+            // Sakrij nepoželjne stupce
             dgvDogadaji.Columns["Id"].Visible = false;
+            dgvDogadaji.Columns["Opis"].Visible = false;
+            dgvDogadaji.Columns["VrijemePocetka"].Visible = false;
+            dgvDogadaji.Columns["VrijemeZavrsetka"].Visible = false;
+
+            if (dgvDogadaji.Columns.Contains("Arhiviraj"))
+                dgvDogadaji.Columns["Arhiviraj"].Visible = false;
+
+            // Postavi manji font za bolji prikaz
+            dgvDogadaji.DefaultCellStyle.Font = new Font("Microsoft Sans Serif", 8);
+            dgvDogadaji.ColumnHeadersDefaultCellStyle.Font = new Font("Microsoft Sans Serif", 8, FontStyle.Bold);
         }
+
 
         private void dgvDogadaji_CellClick(object sender, DataGridViewCellEventArgs e)
         {
@@ -106,6 +122,27 @@ namespace VolonTerra.Forms
                 }
             }
         }
+
+        private void btnIzvjestaj_Click(object sender, EventArgs e)
+        {
+            if (!odabraniDogadajId.HasValue)
+            {
+                MessageBox.Show("Molimo odaberite događaj za koji želite pregledati izvještaj.", "Upozorenje", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            var izvjestaj = IzvjestajRepozitorij.DohvatiIzvjestajZaDogadaj(odabraniDogadajId.Value);
+
+            if (izvjestaj == null)
+            {
+                MessageBox.Show("Nije moguće dohvatiti izvještaj za odabrani događaj.", "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            var formaDetalji = new FrmReport(izvjestaj);
+            formaDetalji.ShowDialog();
+        }
+
 
         private void label6_Click(object sender, EventArgs e)
         {

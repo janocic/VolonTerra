@@ -17,7 +17,6 @@ namespace VolonTerra.Models
         public DateTime VrijemePocetka { get; set; }
         public DateTime VrijemeZavrsetka { get; set; }
         public int BrojVolontera { get; set; }
-        public bool Arhiviran { get; set; }
 
         public override string ToString()
         {

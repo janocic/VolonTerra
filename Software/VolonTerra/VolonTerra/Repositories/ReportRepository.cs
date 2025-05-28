@@ -13,16 +13,19 @@ namespace VolonTerra.Repositories
             var lista = new List<Izvjestaj>();
 
             string sql = @"
-                SELECT 
-                    e.Naziv AS NazivDogadaja,
-                    e.Lokacija,
-                    e.VrijemePocetka,
-                    e.VrijemeZavrsetka,
-                    e.Opis,
-                    COUNT(ep.StudentId) AS BrojVolontera
-                FROM Events e
-                LEFT JOIN EventParticipants ep ON e.Id = ep.EventId
-                GROUP BY e.Id, e.Naziv, e.Lokacija, e.VrijemePocetka, e.VrijemeZavrsetka, e.Opis";
+        SELECT 
+            e.Id,
+            e.Naziv AS NazivDogadaja,
+            e.Lokacija,
+            e.VrijemePocetka,
+            e.VrijemeZavrsetka,
+            e.Opis,
+            COUNT(ep.VolunteerId) AS BrojVolontera,
+            SUM(ISNULL(ep.PrijavljenoSati, 0)) AS PrijavljenoSati,
+            SUM(ISNULL(ep.OdradjenoSati, 0)) AS OdradjenoSati
+        FROM Events e
+        LEFT JOIN EventParticipants ep ON e.Id = ep.EventId
+        GROUP BY e.Id, e.Naziv, e.Lokacija, e.VrijemePocetka, e.VrijemeZavrsetka, e.Opis";
 
             DB.OpenConnection();
             var reader = DB.GetDataReader(sql);
@@ -31,16 +34,16 @@ namespace VolonTerra.Repositories
             {
                 var izvjestaj = new Izvjestaj
                 {
+                    IdDogadaja = int.Parse(reader["Id"].ToString()),
                     NazivDogadaja = reader["NazivDogadaja"].ToString(),
                     Lokacija = reader["Lokacija"].ToString(),
                     VrijemePocetka = DateTime.Parse(reader["VrijemePocetka"].ToString()),
                     VrijemeZavrsetka = DateTime.Parse(reader["VrijemeZavrsetka"].ToString()),
                     Opis = reader["Opis"].ToString(),
-                    Volonteri = new List<string>() // prazna lista, koristi se samo u detaljnoj metodi
+                    BrojVolontera = int.Parse(reader["BrojVolontera"].ToString()),
+                    PrijavljenoSati = int.TryParse(reader["PrijavljenoSati"].ToString(), out var ps) ? ps : 0,
+                    OdradjenoSati = int.TryParse(reader["OdradjenoSati"].ToString(), out var os) ? os : 0
                 };
-
-                for (int i = 0; i < int.Parse(reader["BrojVolontera"].ToString()); i++)
-                    izvjestaj.Volonteri.Add(""); // samo za ispravnost BrojVolontera svojstva
 
                 lista.Add(izvjestaj);
             }
@@ -51,14 +54,15 @@ namespace VolonTerra.Repositories
             return lista;
         }
 
+
         public static Izvjestaj DohvatiIzvjestajZaDogadaj(int idDogadaja)
         {
             Izvjestaj izvjestaj = null;
 
             string sqlDogadaj = $@"
-                SELECT Naziv, Lokacija, VrijemePocetka, VrijemeZavrsetka, Opis
-                FROM Events
-                WHERE Id = {idDogadaja}";
+        SELECT Id, Naziv, Lokacija, VrijemePocetka, VrijemeZavrsetka, Opis
+        FROM Events
+        WHERE Id = {idDogadaja}";
 
             DB.OpenConnection();
             var reader = DB.GetDataReader(sqlDogadaj);
@@ -67,28 +71,37 @@ namespace VolonTerra.Repositories
             {
                 izvjestaj = new Izvjestaj
                 {
+                    IdDogadaja = int.Parse(reader["Id"].ToString()),
                     NazivDogadaja = reader["Naziv"].ToString(),
                     Lokacija = reader["Lokacija"].ToString(),
                     VrijemePocetka = DateTime.Parse(reader["VrijemePocetka"].ToString()),
                     VrijemeZavrsetka = DateTime.Parse(reader["VrijemeZavrsetka"].ToString()),
                     Opis = reader["Opis"].ToString(),
-                    Volonteri = new List<string>()
+                    Volonteri = new List<VolunteerReport>()
                 };
             }
             reader.Close();
 
             string sqlVolonteri = $@"
-                SELECT v.Ime, v.Prezime
-                FROM EventParticipants ep
-                JOIN Volunteers v ON ep.StudentId = v.Id
-                WHERE ep.EventId = {idDogadaja}";
+        SELECT v.Ime, v.Prezime, v.Email, ep.PrijavljenoSati, ep.OdradjenoSati
+        FROM EventParticipants ep
+        JOIN Volunteers v ON ep.VolunteerId = v.Id
+        WHERE ep.EventId = {idDogadaja}";
 
             reader = DB.GetDataReader(sqlVolonteri);
 
             while (reader.Read())
             {
-                string punoIme = $"{reader["Ime"]} {reader["Prezime"]}";
-                izvjestaj?.Volonteri.Add(punoIme);
+                var volonter = new VolunteerReport
+                {
+                    Ime = reader["Ime"].ToString(),
+                    Prezime = reader["Prezime"].ToString(),
+                    Email = reader["Email"].ToString(),
+                    PrijavljenoSati = int.TryParse(reader["PrijavljenoSati"].ToString(), out var ps) ? ps : 0,
+                    OdradjenoSati = int.TryParse(reader["OdradjenoSati"].ToString(), out var os) ? os : 0
+                };
+
+                izvjestaj?.Volonteri.Add(volonter);
             }
 
             reader.Close();
@@ -96,5 +109,7 @@ namespace VolonTerra.Repositories
 
             return izvjestaj;
         }
+
     }
+
 }

@@ -2,15 +2,10 @@
 {
     partial class FrmEvents
     {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
+        
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -44,18 +39,20 @@
             this.label5 = new System.Windows.Forms.Label();
             this.txtBrojVolontera = new System.Windows.Forms.TextBox();
             this.label6 = new System.Windows.Forms.Label();
+            this.btnIzvjestaj = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.dgvDogadaji)).BeginInit();
             this.SuspendLayout();
             // 
             // dgvDogadaji
             // 
             this.dgvDogadaji.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvDogadaji.Location = new System.Drawing.Point(369, 12);
+            this.dgvDogadaji.Location = new System.Drawing.Point(350, 12);
             this.dgvDogadaji.Name = "dgvDogadaji";
             this.dgvDogadaji.RowHeadersWidth = 51;
             this.dgvDogadaji.RowTemplate.Height = 24;
-            this.dgvDogadaji.Size = new System.Drawing.Size(405, 245);
+            this.dgvDogadaji.Size = new System.Drawing.Size(424, 245);
             this.dgvDogadaji.TabIndex = 0;
+            this.dgvDogadaji.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvDogadaji_CellClick);
             // 
             // txtNaziv
             // 
@@ -106,6 +103,7 @@
             this.btnReset.TabIndex = 6;
             this.btnReset.Text = "Resetiraj";
             this.btnReset.UseVisualStyleBackColor = true;
+            this.btnReset.Click += new System.EventHandler(this.btnReset_Click);
             // 
             // btnSpremi
             // 
@@ -115,6 +113,7 @@
             this.btnSpremi.TabIndex = 7;
             this.btnSpremi.Text = "Spremi";
             this.btnSpremi.UseVisualStyleBackColor = true;
+            this.btnSpremi.Click += new System.EventHandler(this.btnSpremi_Click);
             // 
             // btnObrisi
             // 
@@ -188,11 +187,21 @@
             this.label6.Text = "Broj volontera: ";
             this.label6.Click += new System.EventHandler(this.label6_Click);
             // 
+            // btnIzvjestaj
+            // 
+            this.btnIzvjestaj.Location = new System.Drawing.Point(699, 272);
+            this.btnIzvjestaj.Name = "btnIzvjestaj";
+            this.btnIzvjestaj.Size = new System.Drawing.Size(75, 23);
+            this.btnIzvjestaj.TabIndex = 16;
+            this.btnIzvjestaj.Text = "Izvještaj";
+            this.btnIzvjestaj.UseVisualStyleBackColor = true;
+            // 
             // FrmEvents
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 375);
+            this.Controls.Add(this.btnIzvjestaj);
             this.Controls.Add(this.label6);
             this.Controls.Add(this.txtBrojVolontera);
             this.Controls.Add(this.label5);
@@ -214,10 +223,6 @@
             this.Load += new System.EventHandler(this.FrmEvents_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dgvDogadaji)).EndInit();
             this.ResumeLayout(false);
-            this.btnSpremi.Click += new System.EventHandler(this.btnSpremi_Click);
-            this.btnReset.Click += new System.EventHandler(this.btnReset_Click);
-            this.dgvDogadaji.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvDogadaji_CellClick);
-
             this.PerformLayout();
 
         }
@@ -233,6 +238,7 @@
         private System.Windows.Forms.Button btnReset;
         private System.Windows.Forms.Button btnSpremi;
         private System.Windows.Forms.Button btnObrisi;
+        private System.Windows.Forms.Button btnIzvjestaj;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label label3;
@@ -240,5 +246,6 @@
         private System.Windows.Forms.Label label5;
         private System.Windows.Forms.TextBox txtBrojVolontera;
         private System.Windows.Forms.Label label6;
-    }
+ 
+        }
 }
