@@ -39,6 +39,10 @@
             this.txtBrojVolontera = new System.Windows.Forms.TextBox();
             this.label6 = new System.Windows.Forms.Label();
             this.btnIzvjestaj = new System.Windows.Forms.Button();
+            this.txtPretragaLokacija = new System.Windows.Forms.TextBox();
+            this.dtpPretragaDatum = new System.Windows.Forms.DateTimePicker();
+            this.btnFiltriraj = new System.Windows.Forms.Button();
+            this.btnOcistiFiltere = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.dgvDogadaji)).BeginInit();
             this.SuspendLayout();
             // 
@@ -196,11 +200,50 @@
             this.btnIzvjestaj.UseVisualStyleBackColor = true;
             this.btnIzvjestaj.Click += new System.EventHandler(this.btnIzvjestaj_Click);
             // 
+            // txtPretragaLokacija
+            // 
+            this.txtPretragaLokacija.Location = new System.Drawing.Point(350, 270);
+            this.txtPretragaLokacija.Name = "txtPretragaLokacija";
+            this.txtPretragaLokacija.Size = new System.Drawing.Size(150, 22);
+            this.txtPretragaLokacija.TabIndex = 0;
+            // 
+            // dtpPretragaDatum
+            // 
+            this.dtpPretragaDatum.CustomFormat = "MM/yyyy";
+            this.dtpPretragaDatum.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
+            this.dtpPretragaDatum.Location = new System.Drawing.Point(350, 298);
+            this.dtpPretragaDatum.Name = "dtpPretragaDatum";
+            this.dtpPretragaDatum.ShowUpDown = true;
+            this.dtpPretragaDatum.Size = new System.Drawing.Size(150, 22);
+            this.dtpPretragaDatum.TabIndex = 1;
+            // 
+            // btnFiltriraj
+            // 
+            this.btnFiltriraj.Location = new System.Drawing.Point(506, 297);
+            this.btnFiltriraj.Name = "btnFiltriraj";
+            this.btnFiltriraj.Size = new System.Drawing.Size(75, 23);
+            this.btnFiltriraj.TabIndex = 2;
+            this.btnFiltriraj.Text = "Filtriraj";
+            this.btnFiltriraj.Click += new System.EventHandler(this.btnFiltriraj_Click);
+            // 
+            // btnOcistiFiltere
+            // 
+            this.btnOcistiFiltere.Location = new System.Drawing.Point(670, 300);
+            this.btnOcistiFiltere.Name = "btnOcistiFiltere";
+            this.btnOcistiFiltere.Size = new System.Drawing.Size(100, 23);
+            this.btnOcistiFiltere.TabIndex = 0;
+            this.btnOcistiFiltere.Text = "Očisti filtere";
+            this.btnOcistiFiltere.Click += new System.EventHandler(this.btnOcistiFiltere_Click);
+            // 
             // FrmEvents
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 375);
+            this.Controls.Add(this.btnOcistiFiltere);
+            this.Controls.Add(this.txtPretragaLokacija);
+            this.Controls.Add(this.dtpPretragaDatum);
+            this.Controls.Add(this.btnFiltriraj);
             this.Controls.Add(this.btnIzvjestaj);
             this.Controls.Add(this.label6);
             this.Controls.Add(this.txtBrojVolontera);
@@ -246,6 +289,10 @@
         private System.Windows.Forms.Label label5;
         private System.Windows.Forms.TextBox txtBrojVolontera;
         private System.Windows.Forms.Label label6;
- 
-        }
+        private System.Windows.Forms.TextBox txtPretragaLokacija;
+        private System.Windows.Forms.DateTimePicker dtpPretragaDatum;
+        private System.Windows.Forms.Button btnFiltriraj;
+        private System.Windows.Forms.Button btnOcistiFiltere;
+
+    }
 }

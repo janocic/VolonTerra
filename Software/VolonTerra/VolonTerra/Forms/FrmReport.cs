@@ -16,7 +16,7 @@ namespace VolonTerra.Forms
 
         private void FrmReport_Load(object sender, EventArgs e)
         {
-            // Postavi osnovne podatke o događaju
+           
             txtNaziv.Text = _izvjestaj.NazivDogadaja;
             txtLokacija.Text = _izvjestaj.Lokacija;
             txtOpis.Text = _izvjestaj.Opis;
@@ -27,7 +27,7 @@ namespace VolonTerra.Forms
             txtOdradjeno.Text = _izvjestaj.OdradjenoSati.ToString();
             txtPostotak.Text = _izvjestaj.PostotakObavljenosti.ToString("F1") + " %";
 
-            // Konfiguriraj stupce za dgvVolonteri
+           
             dgvVolonteri.AutoGenerateColumns = false; // Isključujemo automatsko generiranje stupaca
             dgvVolonteri.Columns.Clear(); // Čistimo postojeće stupce ako ih ima (npr. iz Designera)
 
@@ -35,7 +35,7 @@ namespace VolonTerra.Forms
             DataGridViewTextBoxColumn punoImeColumn = new DataGridViewTextBoxColumn();
             punoImeColumn.Name = "PunoImeColumn";
             punoImeColumn.HeaderText = "Puno ime volontera";
-            punoImeColumn.DataPropertyName = "PunoIme"; // Povezuje se sa svojstvom PunoIme u klasi VolunteerReport
+            punoImeColumn.DataPropertyName = "PunoIme";
             dgvVolonteri.Columns.Add(punoImeColumn);
 
             // Dodaj stupac za "Email"

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Drawing;
+using System.Linq;
 using System.Windows.Forms;
 using VolonTerra.Models;
 using VolonTerra.Repositories;
@@ -9,6 +10,7 @@ namespace VolonTerra.Forms
     public partial class FrmEvents : Form
     {
         private int? odabraniDogadajId = null;
+        private DateTime defaultDatum = new DateTime(1900, 1, 1);
         public FrmEvents()
         {
             InitializeComponent();
@@ -17,6 +19,7 @@ namespace VolonTerra.Forms
         private void FrmEvents_Load(object sender, EventArgs e)
         {
             dgvDogadaji.RowHeadersVisible = false;
+            dtpPretragaDatum.Value = defaultDatum;
 
             OsvjeziTablicu();
         }
@@ -140,6 +143,39 @@ namespace VolonTerra.Forms
             var formaDetalji = new FrmReport(izvjestaj);
             formaDetalji.ShowDialog();
         }
+
+        private void btnFiltriraj_Click(object sender, EventArgs e)
+        {
+            string lokacija = txtPretragaLokacija.Text.Trim().ToLower();
+            DateTime odabraniDatum = dtpPretragaDatum.Value;
+
+            var sviDogadaji = DogadajRepozitorij.DohvatiSve();
+
+            var filtrirani = sviDogadaji.Where(d =>
+                (string.IsNullOrEmpty(lokacija) || d.Lokacija.ToLower().Contains(lokacija)) &&
+                (dtpPretragaDatum.Value != defaultDatum ?
+                    (d.VrijemePocetka.Month == odabraniDatum.Month && d.VrijemePocetka.Year == odabraniDatum.Year)
+                    : true)
+            ).ToList();
+
+            dgvDogadaji.DataSource = null;
+            dgvDogadaji.DataSource = filtrirani;
+
+            dgvDogadaji.Columns["Id"].Visible = false;
+            dgvDogadaji.Columns["Opis"].Visible = false;
+            dgvDogadaji.Columns["VrijemePocetka"].Visible = false;
+            dgvDogadaji.Columns["VrijemeZavrsetka"].Visible = false;
+        }
+
+
+
+        private void btnOcistiFiltere_Click(object sender, EventArgs e)
+        {
+            txtPretragaLokacija.Clear();
+            dtpPretragaDatum.Value = defaultDatum;
+            OsvjeziTablicu();
+        }
+
 
 
         private void label6_Click(object sender, EventArgs e)

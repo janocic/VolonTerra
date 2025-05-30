@@ -26,7 +26,7 @@ namespace VolonTerra.Repositories
             return lista;
         }
 
-        public static Volunteer DohvatiPoId(int id)
+        public static Volunteer DohvatiPoId(int id) 
         {
             Volunteer v = null;
             string sql = $"SELECT * FROM Volunteers WHERE Id = {id}";
