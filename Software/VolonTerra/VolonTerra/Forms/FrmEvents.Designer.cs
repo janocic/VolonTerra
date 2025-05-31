@@ -17,9 +17,7 @@
 
         #region Windows Form Designer generated code
 
-        /// <summary>
-        /// Required method for Designer support - do not modify the contents of this method with the code editor.
-        /// </summary>
+     
         private void InitializeComponent()
         {
             this.dgvDogadaji = new System.Windows.Forms.DataGridView();
@@ -100,9 +98,9 @@
             // 
             // btnReset
             // 
-            this.btnReset.Location = new System.Drawing.Point(228, 325);
+            this.btnReset.Location = new System.Drawing.Point(210, 334);
             this.btnReset.Name = "btnReset";
-            this.btnReset.Size = new System.Drawing.Size(75, 23);
+            this.btnReset.Size = new System.Drawing.Size(93, 39);
             this.btnReset.TabIndex = 6;
             this.btnReset.Text = "Resetiraj";
             this.btnReset.UseVisualStyleBackColor = true;
@@ -110,9 +108,9 @@
             // 
             // btnSpremi
             // 
-            this.btnSpremi.Location = new System.Drawing.Point(103, 325);
+            this.btnSpremi.Location = new System.Drawing.Point(12, 334);
             this.btnSpremi.Name = "btnSpremi";
-            this.btnSpremi.Size = new System.Drawing.Size(75, 23);
+            this.btnSpremi.Size = new System.Drawing.Size(93, 39);
             this.btnSpremi.TabIndex = 7;
             this.btnSpremi.Text = "Spremi";
             this.btnSpremi.UseVisualStyleBackColor = true;
@@ -120,9 +118,9 @@
             // 
             // btnObrisi
             // 
-            this.btnObrisi.Location = new System.Drawing.Point(699, 325);
+            this.btnObrisi.Location = new System.Drawing.Point(791, 57);
             this.btnObrisi.Name = "btnObrisi";
-            this.btnObrisi.Size = new System.Drawing.Size(75, 23);
+            this.btnObrisi.Size = new System.Drawing.Size(98, 39);
             this.btnObrisi.TabIndex = 8;
             this.btnObrisi.Text = "Obriši";
             this.btnObrisi.UseVisualStyleBackColor = true;
@@ -175,7 +173,7 @@
             // 
             // txtBrojVolontera
             // 
-            this.txtBrojVolontera.Location = new System.Drawing.Point(203, 273);
+            this.txtBrojVolontera.Location = new System.Drawing.Point(203, 281);
             this.txtBrojVolontera.Name = "txtBrojVolontera";
             this.txtBrojVolontera.Size = new System.Drawing.Size(100, 22);
             this.txtBrojVolontera.TabIndex = 14;
@@ -183,7 +181,7 @@
             // label6
             // 
             this.label6.AutoSize = true;
-            this.label6.Location = new System.Drawing.Point(18, 279);
+            this.label6.Location = new System.Drawing.Point(18, 284);
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(96, 16);
             this.label6.TabIndex = 15;
@@ -192,9 +190,9 @@
             // 
             // btnIzvjestaj
             // 
-            this.btnIzvjestaj.Location = new System.Drawing.Point(699, 272);
+            this.btnIzvjestaj.Location = new System.Drawing.Point(791, 12);
             this.btnIzvjestaj.Name = "btnIzvjestaj";
-            this.btnIzvjestaj.Size = new System.Drawing.Size(75, 23);
+            this.btnIzvjestaj.Size = new System.Drawing.Size(98, 39);
             this.btnIzvjestaj.TabIndex = 16;
             this.btnIzvjestaj.Text = "Izvještaj";
             this.btnIzvjestaj.UseVisualStyleBackColor = true;
@@ -202,7 +200,7 @@
             // 
             // txtPretragaLokacija
             // 
-            this.txtPretragaLokacija.Location = new System.Drawing.Point(350, 270);
+            this.txtPretragaLokacija.Location = new System.Drawing.Point(350, 281);
             this.txtPretragaLokacija.Name = "txtPretragaLokacija";
             this.txtPretragaLokacija.Size = new System.Drawing.Size(150, 22);
             this.txtPretragaLokacija.TabIndex = 0;
@@ -211,7 +209,7 @@
             // 
             this.dtpPretragaDatum.CustomFormat = "MM/yyyy";
             this.dtpPretragaDatum.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.dtpPretragaDatum.Location = new System.Drawing.Point(350, 298);
+            this.dtpPretragaDatum.Location = new System.Drawing.Point(506, 281);
             this.dtpPretragaDatum.Name = "dtpPretragaDatum";
             this.dtpPretragaDatum.ShowUpDown = true;
             this.dtpPretragaDatum.Size = new System.Drawing.Size(150, 22);
@@ -219,18 +217,18 @@
             // 
             // btnFiltriraj
             // 
-            this.btnFiltriraj.Location = new System.Drawing.Point(506, 297);
+            this.btnFiltriraj.Location = new System.Drawing.Point(676, 273);
             this.btnFiltriraj.Name = "btnFiltriraj";
-            this.btnFiltriraj.Size = new System.Drawing.Size(75, 23);
+            this.btnFiltriraj.Size = new System.Drawing.Size(98, 39);
             this.btnFiltriraj.TabIndex = 2;
             this.btnFiltriraj.Text = "Filtriraj";
             this.btnFiltriraj.Click += new System.EventHandler(this.btnFiltriraj_Click);
             // 
             // btnOcistiFiltere
             // 
-            this.btnOcistiFiltere.Location = new System.Drawing.Point(670, 300);
+            this.btnOcistiFiltere.Location = new System.Drawing.Point(676, 334);
             this.btnOcistiFiltere.Name = "btnOcistiFiltere";
-            this.btnOcistiFiltere.Size = new System.Drawing.Size(100, 23);
+            this.btnOcistiFiltere.Size = new System.Drawing.Size(98, 39);
             this.btnOcistiFiltere.TabIndex = 0;
             this.btnOcistiFiltere.Text = "Očisti filtere";
             this.btnOcistiFiltere.Click += new System.EventHandler(this.btnOcistiFiltere_Click);
@@ -239,7 +237,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 375);
+            this.ClientSize = new System.Drawing.Size(906, 399);
             this.Controls.Add(this.btnOcistiFiltere);
             this.Controls.Add(this.txtPretragaLokacija);
             this.Controls.Add(this.dtpPretragaDatum);
