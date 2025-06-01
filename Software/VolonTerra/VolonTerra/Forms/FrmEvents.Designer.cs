@@ -44,6 +44,8 @@
             this.btnFiltriraj = new System.Windows.Forms.Button();
             this.btnOcistiFiltere = new System.Windows.Forms.Button();
             this.chkImaIzvjestaj = new System.Windows.Forms.CheckBox();
+            this.label7 = new System.Windows.Forms.Label();
+            this.label8 = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.dgvDogadaji)).BeginInit();
             this.SuspendLayout();
             // 
@@ -203,7 +205,7 @@
             // 
             // txtPretragaLokacija
             // 
-            this.txtPretragaLokacija.Location = new System.Drawing.Point(350, 281);
+            this.txtPretragaLokacija.Location = new System.Drawing.Point(350, 306);
             this.txtPretragaLokacija.Name = "txtPretragaLokacija";
             this.txtPretragaLokacija.Size = new System.Drawing.Size(150, 22);
             this.txtPretragaLokacija.TabIndex = 0;
@@ -212,7 +214,7 @@
             // 
             this.dtpPretragaDatum.CustomFormat = "MM/yyyy";
             this.dtpPretragaDatum.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.dtpPretragaDatum.Location = new System.Drawing.Point(506, 281);
+            this.dtpPretragaDatum.Location = new System.Drawing.Point(506, 306);
             this.dtpPretragaDatum.Name = "dtpPretragaDatum";
             this.dtpPretragaDatum.ShowUpDown = true;
             this.dtpPretragaDatum.Size = new System.Drawing.Size(150, 22);
@@ -239,18 +241,39 @@
             // chkImaIzvjestaj
             // 
             this.chkImaIzvjestaj.AutoSize = true;
-            this.chkImaIzvjestaj.Location = new System.Drawing.Point(350, 309);
+            this.chkImaIzvjestaj.Location = new System.Drawing.Point(350, 344);
             this.chkImaIzvjestaj.Name = "chkImaIzvjestaj";
             this.chkImaIzvjestaj.Size = new System.Drawing.Size(102, 20);
             this.chkImaIzvjestaj.TabIndex = 17;
             this.chkImaIzvjestaj.Text = "Ima izvještaj";
             this.chkImaIzvjestaj.UseVisualStyleBackColor = true;
             // 
+            // label7
+            // 
+            this.label7.AutoSize = true;
+            this.label7.Location = new System.Drawing.Point(347, 281);
+            this.label7.Name = "label7";
+            this.label7.Size = new System.Drawing.Size(61, 16);
+            this.label7.TabIndex = 18;
+            this.label7.Text = "Lokacija:";
+            this.label7.Click += new System.EventHandler(this.label7_Click);
+            // 
+            // label8
+            // 
+            this.label8.AutoSize = true;
+            this.label8.Location = new System.Drawing.Point(503, 281);
+            this.label8.Name = "label8";
+            this.label8.Size = new System.Drawing.Size(105, 16);
+            this.label8.TabIndex = 19;
+            this.label8.Text = "Mjesec i godina:";
+            // 
             // FrmEvents
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(906, 399);
+            this.Controls.Add(this.label8);
+            this.Controls.Add(this.label7);
             this.Controls.Add(this.chkImaIzvjestaj);
             this.Controls.Add(this.btnOcistiFiltere);
             this.Controls.Add(this.txtPretragaLokacija);
@@ -307,6 +330,7 @@
         private System.Windows.Forms.Button btnFiltriraj;
         private System.Windows.Forms.Button btnOcistiFiltere;
         private System.Windows.Forms.CheckBox chkImaIzvjestaj;
-
+        private System.Windows.Forms.Label label7;
+        private System.Windows.Forms.Label label8;
     }
 }
