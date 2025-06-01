@@ -5,6 +5,7 @@
         
         private System.ComponentModel.IContainer components = null;
 
+        
 
         protected override void Dispose(bool disposing)
         {
@@ -20,6 +21,7 @@
      
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmEvents));
             this.dgvDogadaji = new System.Windows.Forms.DataGridView();
             this.txtNaziv = new System.Windows.Forms.TextBox();
             this.txtOpis = new System.Windows.Forms.TextBox();
@@ -41,11 +43,12 @@
             this.dtpPretragaDatum = new System.Windows.Forms.DateTimePicker();
             this.btnFiltriraj = new System.Windows.Forms.Button();
             this.btnOcistiFiltere = new System.Windows.Forms.Button();
+            this.chkImaIzvjestaj = new System.Windows.Forms.CheckBox();
             ((System.ComponentModel.ISupportInitialize)(this.dgvDogadaji)).BeginInit();
             this.SuspendLayout();
-            
+            // 
             // dgvDogadaji
-            
+            // 
             this.dgvDogadaji.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvDogadaji.Location = new System.Drawing.Point(350, 12);
             this.dgvDogadaji.Name = "dgvDogadaji";
@@ -54,31 +57,31 @@
             this.dgvDogadaji.Size = new System.Drawing.Size(424, 245);
             this.dgvDogadaji.TabIndex = 0;
             this.dgvDogadaji.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvDogadaji_CellClick);
-            
+            // 
             // txtNaziv
-            
+            // 
             this.txtNaziv.Location = new System.Drawing.Point(103, 12);
             this.txtNaziv.Name = "txtNaziv";
             this.txtNaziv.Size = new System.Drawing.Size(200, 22);
             this.txtNaziv.TabIndex = 1;
-           
+            // 
             // txtOpis
-            
+            // 
             this.txtOpis.Location = new System.Drawing.Point(106, 100);
             this.txtOpis.Multiline = true;
             this.txtOpis.Name = "txtOpis";
             this.txtOpis.Size = new System.Drawing.Size(197, 71);
             this.txtOpis.TabIndex = 2;
-            
+            // 
             // txtLokacija
-            
+            // 
             this.txtLokacija.Location = new System.Drawing.Point(103, 53);
             this.txtLokacija.Name = "txtLokacija";
             this.txtLokacija.Size = new System.Drawing.Size(200, 22);
             this.txtLokacija.TabIndex = 3;
-            
+            // 
             // dtpPocetak
-            
+            // 
             this.dtpPocetak.AllowDrop = true;
             this.dtpPocetak.CustomFormat = "dd.MM.yyyy HH:mm";
             this.dtpPocetak.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
@@ -86,18 +89,18 @@
             this.dtpPocetak.Name = "dtpPocetak";
             this.dtpPocetak.Size = new System.Drawing.Size(200, 22);
             this.dtpPocetak.TabIndex = 4;
-            
+            // 
             // dtpZavrsetak
-            
+            // 
             this.dtpZavrsetak.CustomFormat = "dd.MM.yyyy HH:mm";
             this.dtpZavrsetak.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.dtpZavrsetak.Location = new System.Drawing.Point(103, 235);
             this.dtpZavrsetak.Name = "dtpZavrsetak";
             this.dtpZavrsetak.Size = new System.Drawing.Size(200, 22);
             this.dtpZavrsetak.TabIndex = 5;
-            
+            // 
             // btnReset
-            
+            // 
             this.btnReset.Location = new System.Drawing.Point(210, 334);
             this.btnReset.Name = "btnReset";
             this.btnReset.Size = new System.Drawing.Size(93, 39);
@@ -105,9 +108,9 @@
             this.btnReset.Text = "Resetiraj";
             this.btnReset.UseVisualStyleBackColor = true;
             this.btnReset.Click += new System.EventHandler(this.btnReset_Click);
-            
+            // 
             // btnSpremi
-            
+            // 
             this.btnSpremi.Location = new System.Drawing.Point(12, 334);
             this.btnSpremi.Name = "btnSpremi";
             this.btnSpremi.Size = new System.Drawing.Size(93, 39);
@@ -115,9 +118,9 @@
             this.btnSpremi.Text = "Spremi";
             this.btnSpremi.UseVisualStyleBackColor = true;
             this.btnSpremi.Click += new System.EventHandler(this.btnSpremi_Click);
-            
+            // 
             // btnObrisi
-            
+            // 
             this.btnObrisi.Location = new System.Drawing.Point(791, 57);
             this.btnObrisi.Name = "btnObrisi";
             this.btnObrisi.Size = new System.Drawing.Size(98, 39);
@@ -125,61 +128,61 @@
             this.btnObrisi.Text = "Obriši";
             this.btnObrisi.UseVisualStyleBackColor = true;
             this.btnObrisi.Click += new System.EventHandler(this.btnObrisi_Click);
-            
+            // 
             // label1
-             
+            // 
             this.label1.AutoSize = true;
             this.label1.Location = new System.Drawing.Point(18, 18);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(47, 16);
             this.label1.TabIndex = 9;
             this.label1.Text = "Naziv: ";
-            
+            // 
             // label2
-            
+            // 
             this.label2.AutoSize = true;
             this.label2.Location = new System.Drawing.Point(18, 56);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(61, 16);
             this.label2.TabIndex = 10;
             this.label2.Text = "Lokacija:";
-            
+            // 
             // label3
-            
+            // 
             this.label3.AutoSize = true;
             this.label3.Location = new System.Drawing.Point(18, 100);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(38, 16);
             this.label3.TabIndex = 11;
             this.label3.Text = "Opis:";
-            
+            // 
             // label4
-            
+            // 
             this.label4.AutoSize = true;
             this.label4.Location = new System.Drawing.Point(18, 194);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(63, 16);
             this.label4.TabIndex = 12;
             this.label4.Text = "Početak: ";
-            
+            // 
             // label5
-            
+            // 
             this.label5.AutoSize = true;
             this.label5.Location = new System.Drawing.Point(18, 240);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(70, 16);
             this.label5.TabIndex = 13;
             this.label5.Text = "Završetak:";
-            
+            // 
             // txtBrojVolontera
-            
+            // 
             this.txtBrojVolontera.Location = new System.Drawing.Point(203, 281);
             this.txtBrojVolontera.Name = "txtBrojVolontera";
             this.txtBrojVolontera.Size = new System.Drawing.Size(100, 22);
             this.txtBrojVolontera.TabIndex = 14;
-            
+            // 
             // label6
-            
+            // 
             this.label6.AutoSize = true;
             this.label6.Location = new System.Drawing.Point(18, 284);
             this.label6.Name = "label6";
@@ -187,9 +190,9 @@
             this.label6.TabIndex = 15;
             this.label6.Text = "Broj volontera: ";
             this.label6.Click += new System.EventHandler(this.label6_Click);
-            
+            // 
             // btnIzvjestaj
-            
+            // 
             this.btnIzvjestaj.Location = new System.Drawing.Point(791, 12);
             this.btnIzvjestaj.Name = "btnIzvjestaj";
             this.btnIzvjestaj.Size = new System.Drawing.Size(98, 39);
@@ -197,16 +200,16 @@
             this.btnIzvjestaj.Text = "Izvještaj";
             this.btnIzvjestaj.UseVisualStyleBackColor = true;
             this.btnIzvjestaj.Click += new System.EventHandler(this.btnIzvjestaj_Click);
-            
+            // 
             // txtPretragaLokacija
-           
+            // 
             this.txtPretragaLokacija.Location = new System.Drawing.Point(350, 281);
             this.txtPretragaLokacija.Name = "txtPretragaLokacija";
             this.txtPretragaLokacija.Size = new System.Drawing.Size(150, 22);
             this.txtPretragaLokacija.TabIndex = 0;
-            
+            // 
             // dtpPretragaDatum
-           
+            // 
             this.dtpPretragaDatum.CustomFormat = "MM/yyyy";
             this.dtpPretragaDatum.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.dtpPretragaDatum.Location = new System.Drawing.Point(506, 281);
@@ -214,29 +217,41 @@
             this.dtpPretragaDatum.ShowUpDown = true;
             this.dtpPretragaDatum.Size = new System.Drawing.Size(150, 22);
             this.dtpPretragaDatum.TabIndex = 1;
-            
+            // 
             // btnFiltriraj
-           
+            // 
             this.btnFiltriraj.Location = new System.Drawing.Point(676, 273);
             this.btnFiltriraj.Name = "btnFiltriraj";
             this.btnFiltriraj.Size = new System.Drawing.Size(98, 39);
             this.btnFiltriraj.TabIndex = 2;
             this.btnFiltriraj.Text = "Filtriraj";
             this.btnFiltriraj.Click += new System.EventHandler(this.btnFiltriraj_Click);
-            
+            // 
             // btnOcistiFiltere
-                        this.btnOcistiFiltere.Location = new System.Drawing.Point(676, 334);
+            // 
+            this.btnOcistiFiltere.Location = new System.Drawing.Point(676, 334);
             this.btnOcistiFiltere.Name = "btnOcistiFiltere";
             this.btnOcistiFiltere.Size = new System.Drawing.Size(98, 39);
             this.btnOcistiFiltere.TabIndex = 0;
             this.btnOcistiFiltere.Text = "Očisti filtere";
             this.btnOcistiFiltere.Click += new System.EventHandler(this.btnOcistiFiltere_Click);
-
+            // 
+            // chkImaIzvjestaj
+            // 
+            this.chkImaIzvjestaj.AutoSize = true;
+            this.chkImaIzvjestaj.Location = new System.Drawing.Point(350, 309);
+            this.chkImaIzvjestaj.Name = "chkImaIzvjestaj";
+            this.chkImaIzvjestaj.Size = new System.Drawing.Size(102, 20);
+            this.chkImaIzvjestaj.TabIndex = 17;
+            this.chkImaIzvjestaj.Text = "Ima izvještaj";
+            this.chkImaIzvjestaj.UseVisualStyleBackColor = true;
+            // 
             // FrmEvents
-            
+            // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(906, 399);
+            this.Controls.Add(this.chkImaIzvjestaj);
             this.Controls.Add(this.btnOcistiFiltere);
             this.Controls.Add(this.txtPretragaLokacija);
             this.Controls.Add(this.dtpPretragaDatum);
@@ -258,8 +273,9 @@
             this.Controls.Add(this.txtOpis);
             this.Controls.Add(this.txtNaziv);
             this.Controls.Add(this.dgvDogadaji);
+            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "FrmEvents";
-            this.Text = "FrmEvents";
+            this.Text = "Uređivanje događaja";
             this.Load += new System.EventHandler(this.FrmEvents_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dgvDogadaji)).EndInit();
             this.ResumeLayout(false);
@@ -290,6 +306,7 @@
         private System.Windows.Forms.DateTimePicker dtpPretragaDatum;
         private System.Windows.Forms.Button btnFiltriraj;
         private System.Windows.Forms.Button btnOcistiFiltere;
+        private System.Windows.Forms.CheckBox chkImaIzvjestaj;
 
     }
 }

@@ -164,33 +164,47 @@ namespace VolonTerra.Forms
             formaDetalji.ShowDialog(this);
         }
 
-        private void btnFiltriraj_Click(object sender, EventArgs e)
+        
+
+    private void btnFiltriraj_Click(object sender, EventArgs e)
+    {
+        string lokacija = txtPretragaLokacija.Text.Trim().ToLower();
+        DateTime odabraniDatum = dtpPretragaDatum.Value;
+
+    
+        var sviDogadaji = DogadajRepozitorij.DohvatiSve();
+
+       
+        var filtrirani = sviDogadaji.Where(d =>
+            (string.IsNullOrEmpty(lokacija) || (d.Lokacija != null && d.Lokacija.ToLower().Contains(lokacija))) &&
+            (dtpPretragaDatum.Value.Date != defaultDatum.Date ?
+                (d.VrijemePocetka.Month == odabraniDatum.Month && d.VrijemePocetka.Year == odabraniDatum.Year)
+                : true)
+        ).ToList();
+
+        
+        if (chkImaIzvjestaj.Checked)
         {
-            string lokacija = txtPretragaLokacija.Text.Trim().ToLower();
-            DateTime odabraniDatum = dtpPretragaDatum.Value;
-
-            var sviDogadaji = DogadajRepozitorij.DohvatiSve();
-
-            var filtrirani = sviDogadaji.Where(d =>
-                (string.IsNullOrEmpty(lokacija) || (d.Lokacija != null && d.Lokacija.ToLower().Contains(lokacija))) && 
-                (dtpPretragaDatum.Value.Date != defaultDatum.Date ? 
-                    (d.VrijemePocetka.Month == odabraniDatum.Month && d.VrijemePocetka.Year == odabraniDatum.Year)
-                    : true)
-            ).ToList();
-
-            dgvDogadaji.DataSource = null;
-            dgvDogadaji.DataSource = filtrirani;
-
-            if (filtrirani.Any())
+            filtrirani = filtrirani.Where(d =>
             {
-                if (dgvDogadaji.Columns["Id"] != null) dgvDogadaji.Columns["Id"].Visible = false;
-                if (dgvDogadaji.Columns["Opis"] != null) dgvDogadaji.Columns["Opis"].Visible = false;
-                if (dgvDogadaji.Columns["VrijemePocetka"] != null) dgvDogadaji.Columns["VrijemePocetka"].Visible = false;
-                if (dgvDogadaji.Columns["VrijemeZavrsetka"] != null) dgvDogadaji.Columns["VrijemeZavrsetka"].Visible = false;
-            }
+                var izvjestaj = IzvjestajRepozitorij.DohvatiIzvjestajZaDogadaj(d.Id);
+                return (izvjestaj != null && izvjestaj.Volonteri != null && izvjestaj.Volonteri.Any());
+            }).ToList();
         }
 
-        private void btnOcistiFiltere_Click(object sender, EventArgs e)
+        dgvDogadaji.DataSource = null;
+        dgvDogadaji.DataSource = filtrirani;
+
+        if (filtrirani.Any())
+        {
+            if (dgvDogadaji.Columns["Id"] != null) dgvDogadaji.Columns["Id"].Visible = false;
+            if (dgvDogadaji.Columns["Opis"] != null) dgvDogadaji.Columns["Opis"].Visible = false;
+            if (dgvDogadaji.Columns["VrijemePocetka"] != null) dgvDogadaji.Columns["VrijemePocetka"].Visible = false;
+            if (dgvDogadaji.Columns["VrijemeZavrsetka"] != null) dgvDogadaji.Columns["VrijemeZavrsetka"].Visible = false;
+        }
+    }
+
+    private void btnOcistiFiltere_Click(object sender, EventArgs e)
         {
             txtPretragaLokacija.Clear();
             dtpPretragaDatum.Value = defaultDatum;
