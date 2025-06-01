@@ -1,8 +1,8 @@
 ﻿using System;
 using System.Windows.Forms;
 using VolonTerra.Models;
-using System.Drawing; // Potrebno za ColorTranslator
-using System.Drawing.Drawing2D; // Potrebno za GraphicsPath
+using System.Drawing;
+using System.Drawing.Drawing2D;
 
 namespace VolonTerra.Forms
 {
@@ -15,7 +15,7 @@ namespace VolonTerra.Forms
             InitializeComponent();
             _izvjestaj = izvjestaj;
             this.StartPosition = FormStartPosition.CenterScreen;
-            this.BackColor = ColorTranslator.FromHtml("#cee0dc"); // Postavljanje boje pozadine forme
+            this.BackColor = ColorTranslator.FromHtml("#cee0dc");
         }
 
         private void FrmReport_Load(object sender, EventArgs e)
@@ -31,7 +31,7 @@ namespace VolonTerra.Forms
             txtOdradjeno.Text = _izvjestaj.OdradjenoSati.ToString();
             txtPostotak.Text = _izvjestaj.PostotakObavljenosti.ToString("F1") + " %";
 
-            // Konfiguriraj stupce za dgvVolonteri
+            
             dgvVolonteri.AutoGenerateColumns = false; 
             dgvVolonteri.Columns.Clear(); 
 
@@ -74,11 +74,11 @@ namespace VolonTerra.Forms
             dgvVolonteri.AllowUserToDeleteRows = false;
             dgvVolonteri.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
 
-            // Primijeni stil na gumbe (ako postoje na ovoj formi)
+            
             ApplyCustomButtonStyles(this);
         }
 
-        // Helper metoda za kreiranje zaobljenog path-a
+        
         private GraphicsPath GetRoundedPath(Rectangle bounds, int radius)
         {
             GraphicsPath path = new GraphicsPath();
@@ -93,11 +93,11 @@ namespace VolonTerra.Forms
             return path;
         }
 
-        // Helper metoda za stiliziranje gumba na formi
+      
         private void ApplyCustomButtonStyles(Control parentControl)
         {
             Color buttonFillColor = ColorTranslator.FromHtml("#b9cfd4");
-            int borderRadius = 15; // Možete prilagoditi radijus zaobljenja
+            int borderRadius = 15; 
 
             foreach (Control ctrl in parentControl.Controls)
             {
@@ -106,14 +106,10 @@ namespace VolonTerra.Forms
                     btn.FlatStyle = FlatStyle.Flat;
                     btn.FlatAppearance.BorderSize = 0;
                     btn.BackColor = buttonFillColor;
-                    
-                    // Postavljanje Region svojstva za zaobljene rubove
-                    // Ovo je najbolje učiniti kada je veličina gumba konačna.
-                    // Ako se veličina gumba mijenja dinamički, Region bi se trebao ažurirati.
                     btn.Region = new Region(GetRoundedPath(btn.ClientRectangle, borderRadius));
                 }
                 
-                // Rekurzivno primijeni na kontrole unutar kontejnera (npr. Panel, GroupBox)
+          
                 if (ctrl.HasChildren)
                 {
                     ApplyCustomButtonStyles(ctrl);

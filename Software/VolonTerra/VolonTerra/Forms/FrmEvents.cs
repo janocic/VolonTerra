@@ -4,7 +4,7 @@ using System.Linq;
 using System.Windows.Forms;
 using VolonTerra.Models;
 using VolonTerra.Repositories;
-using System.Drawing.Drawing2D; // Potrebno za GraphicsPath
+using System.Drawing.Drawing2D; 
 
 namespace VolonTerra.Forms
 {
@@ -16,7 +16,7 @@ namespace VolonTerra.Forms
         {
             InitializeComponent();
             this.StartPosition = FormStartPosition.CenterScreen;
-            this.BackColor = ColorTranslator.FromHtml("#cee0dc"); // Postavljanje boje pozadine forme
+            this.BackColor = ColorTranslator.FromHtml("#cee0dc"); 
         }
 
         private void FrmEvents_Load(object sender, EventArgs e)
@@ -25,21 +25,27 @@ namespace VolonTerra.Forms
             dtpPretragaDatum.Value = defaultDatum;
 
             OsvjeziTablicu();
-            ApplyCustomButtonStyles(this); // Primijeni stil na gumbe
+            ApplyCustomButtonStyles(this);
         }
 
         private void OsvjeziTablicu()
         {
+            
+            var events = DogadajRepozitorij.DohvatiSve();
+            if (events != null && events.Any())
+            {
+                events = events.OrderByDescending(ev => ev.Id).ToList();
+            }
             dgvDogadaji.DataSource = null;
-            dgvDogadaji.DataSource = DogadajRepozitorij.DohvatiSve();
+            dgvDogadaji.DataSource = events;
 
-            // Sakrij nepoželjne stupce
+            
             if (dgvDogadaji.Columns["Id"] != null) dgvDogadaji.Columns["Id"].Visible = false;
             if (dgvDogadaji.Columns["Opis"] != null) dgvDogadaji.Columns["Opis"].Visible = false;
             if (dgvDogadaji.Columns["VrijemePocetka"] != null) dgvDogadaji.Columns["VrijemePocetka"].Visible = false;
             if (dgvDogadaji.Columns["VrijemeZavrsetka"] != null) dgvDogadaji.Columns["VrijemeZavrsetka"].Visible = false;
 
-            // Postavi manji font za bolji prikaz
+            
             dgvDogadaji.DefaultCellStyle.Font = new Font("Microsoft Sans Serif", 8);
             dgvDogadaji.ColumnHeadersDefaultCellStyle.Font = new Font("Microsoft Sans Serif", 8, FontStyle.Bold);
         }
@@ -64,11 +70,23 @@ namespace VolonTerra.Forms
 
         private void btnSpremi_Click(object sender, EventArgs e)
         {
+            
+            if (string.IsNullOrWhiteSpace(txtNaziv.Text) ||
+                string.IsNullOrWhiteSpace(txtOpis.Text) ||
+                string.IsNullOrWhiteSpace(txtLokacija.Text) ||
+                string.IsNullOrWhiteSpace(txtBrojVolontera.Text))
+            {
+                MessageBox.Show(this, "Sva polja su obavezna!", "Greška", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            
             if (!int.TryParse(txtBrojVolontera.Text, out int brojVolontera))
             {
                 MessageBox.Show(this, "Unesite ispravan broj volontera!", "Greška", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
+
             var dogadaj = new Event
             {
                 Naziv = txtNaziv.Text,
@@ -82,11 +100,13 @@ namespace VolonTerra.Forms
             if (!odabraniDogadajId.HasValue)
             {
                 DogadajRepozitorij.Dodaj(dogadaj);
+                MessageBox.Show(this, "Kreiran novi događaj", "Obavijest", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             else
             {
                 dogadaj.Id = odabraniDogadajId.Value;
                 DogadajRepozitorij.Azuriraj(dogadaj);
+                MessageBox.Show(this, "Događaj uspješno ažuriran", "Obavijest", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
 
             ResetirajKontrole();
@@ -133,14 +153,15 @@ namespace VolonTerra.Forms
 
             var izvjestaj = IzvjestajRepozitorij.DohvatiIzvjestajZaDogadaj(odabraniDogadajId.Value);
 
-            if (izvjestaj == null)
+           
+            if (izvjestaj == null || izvjestaj.Volonteri == null || !izvjestaj.Volonteri.Any())
             {
-                MessageBox.Show(this, "Nije moguće dohvatiti izvještaj za odabrani događaj.", "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(this, "Izvještaj nije dostupan za odabrani događaj.", "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
             var formaDetalji = new FrmReport(izvjestaj);
-            formaDetalji.ShowDialog(this); // Prikazuje formu kao modalni dijalog s roditeljem
+            formaDetalji.ShowDialog(this);
         }
 
         private void btnFiltriraj_Click(object sender, EventArgs e)
@@ -151,8 +172,8 @@ namespace VolonTerra.Forms
             var sviDogadaji = DogadajRepozitorij.DohvatiSve();
 
             var filtrirani = sviDogadaji.Where(d =>
-                (string.IsNullOrEmpty(lokacija) || (d.Lokacija != null && d.Lokacija.ToLower().Contains(lokacija))) && // Provjera za null Lokacija
-                (dtpPretragaDatum.Value.Date != defaultDatum.Date ? // Usporedba samo datuma
+                (string.IsNullOrEmpty(lokacija) || (d.Lokacija != null && d.Lokacija.ToLower().Contains(lokacija))) && 
+                (dtpPretragaDatum.Value.Date != defaultDatum.Date ? 
                     (d.VrijemePocetka.Month == odabraniDatum.Month && d.VrijemePocetka.Year == odabraniDatum.Year)
                     : true)
             ).ToList();
@@ -160,7 +181,7 @@ namespace VolonTerra.Forms
             dgvDogadaji.DataSource = null;
             dgvDogadaji.DataSource = filtrirani;
 
-            if (filtrirani.Any()) // Provjeri postoje li podaci prije pristupanja stupcima
+            if (filtrirani.Any())
             {
                 if (dgvDogadaji.Columns["Id"] != null) dgvDogadaji.Columns["Id"].Visible = false;
                 if (dgvDogadaji.Columns["Opis"] != null) dgvDogadaji.Columns["Opis"].Visible = false;
@@ -183,10 +204,10 @@ namespace VolonTerra.Forms
 
         private void label4_Click(object sender, EventArgs e)
         {
-            // Add any logic here if needed, or leave empty
+            
         }
 
-        // Helper metoda za kreiranje zaobljenog path-a
+        
         private GraphicsPath GetRoundedPath(Rectangle bounds, int radius)
         {
             GraphicsPath path = new GraphicsPath();
@@ -201,11 +222,11 @@ namespace VolonTerra.Forms
             return path;
         }
 
-        // Helper metoda za stiliziranje gumba na formi
+        
         private void ApplyCustomButtonStyles(Control parentControl)
         {
             Color buttonFillColor = ColorTranslator.FromHtml("#b9cfd4");
-            int borderRadius = 15; // Možete prilagoditi radijus zaobljenja
+            int borderRadius = 15;
 
             foreach (Control ctrl in parentControl.Controls)
             {

@@ -2,7 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
-using System.Linq; // Potrebno za korištenje .Sum() i .Count()
+using System.Linq; 
 using VolonTerra.Models;
 
 namespace VolonTerra.Repositories
@@ -35,7 +35,7 @@ namespace VolonTerra.Repositories
             {
                 var izvjestaj = new Izvjestaj
                 {
-                    // Sigurnije čitanje podataka
+                    
                     IdDogadaja = reader["Id"] != DBNull.Value ? Convert.ToInt32(reader["Id"]) : 0,
                     NazivDogadaja = reader["NazivDogadaja"] != DBNull.Value ? reader["NazivDogadaja"].ToString() : string.Empty,
                     Lokacija = reader["Lokacija"] != DBNull.Value ? reader["Lokacija"].ToString() : string.Empty,
@@ -46,11 +46,10 @@ namespace VolonTerra.Repositories
                     PrijavljenoSati = reader["PrijavljenoSati"] != DBNull.Value ? Convert.ToInt32(reader["PrijavljenoSati"]) : 0,
                     OdradjenoSati = reader["OdradjenoSati"] != DBNull.Value ? Convert.ToInt32(reader["OdradjenoSati"]) : 0
                 };
-                // Ovdje možete dodati izračun za PostotakObavljenosti ako je potrebno za DohvatiSve
+                
                 if (izvjestaj.PrijavljenoSati > 0)
                 {
-                    // Pretpostavka da PostotakObavljenosti treba biti setabilno svojstvo
-                    // izvjestaj.PostotakObavljenosti = ((double)izvjestaj.OdradjenoSati / izvjestaj.PrijavljenoSati) * 100.0;
+                    
                 }
                 lista.Add(izvjestaj);
             }
@@ -65,9 +64,9 @@ namespace VolonTerra.Repositories
         public static Izvjestaj DohvatiIzvjestajZaDogadaj(int idDogadaja)
         {
             Izvjestaj izvjestaj = null;
-            DB.OpenConnection(); // Otvori konekciju jednom na početku
+            DB.OpenConnection();
 
-            try // Koristi try-finally da osiguraš zatvaranje konekcije
+            try 
             {
                 string sqlDogadaj = $@"
             SELECT Id, Naziv, Lokacija, VrijemePocetka, VrijemeZavrsetka, Opis
@@ -80,14 +79,14 @@ namespace VolonTerra.Repositories
                 {
                     izvjestaj = new Izvjestaj
                     {
-                        // Sigurnije čitanje podataka
+                        
                         IdDogadaja = reader["Id"] != DBNull.Value ? Convert.ToInt32(reader["Id"]) : 0,
                         NazivDogadaja = reader["Naziv"] != DBNull.Value ? reader["Naziv"].ToString() : string.Empty,
                         Lokacija = reader["Lokacija"] != DBNull.Value ? reader["Lokacija"].ToString() : string.Empty,
                         VrijemePocetka = reader["VrijemePocetka"] != DBNull.Value ? Convert.ToDateTime(reader["VrijemePocetka"]) : DateTime.MinValue,
                         VrijemeZavrsetka = reader["VrijemeZavrsetka"] != DBNull.Value ? Convert.ToDateTime(reader["VrijemeZavrsetka"]) : DateTime.MinValue,
                         Opis = reader["Opis"] != DBNull.Value ? reader["Opis"].ToString() : string.Empty
-                        // Volonteri se inicijaliziraju u konstruktoru klase Izvjestaj
+                        
                     };
                 }
                 reader.Close();
@@ -137,8 +136,7 @@ namespace VolonTerra.Repositories
                     {
                         izvjestaj.PostotakObavljenosti = 0.0;
                     }
-                    // Ovdje možete izračunati i postaviti izvjestaj.PreostaloSati ako je potrebno
-                    // npr. izvjestaj.PreostaloSati = izvjestaj.PrijavljenoSati - izvjestaj.OdradjenoSati;
+                    
                 }
             }
             finally
