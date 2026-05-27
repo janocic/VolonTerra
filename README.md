@@ -5,7 +5,7 @@
 
 Ime i prezime | E-mail adresa (FOI) | JMBAG | Github korisničko ime
 ------------  | ------------------- | ----- | ---------------------
-Jakov Anočić | janocic23@student.foi.hr| 0016169253 | janocic
+Jakov Anočić | janocic23@student.foi.hr| --------- | janocic
 
 
 ## Opis domene
